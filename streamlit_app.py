@@ -21,20 +21,11 @@ pd_df = my_dataframe.to_pandas()
 #st.dataframe(pd_df)
 #st.stop()
 #st.dataframe(data=my_dataframe, use_container_width=True)
-'''
-fruit_rows = my_dataframe.collect()
 
-fruit_mapping = {
-    row["FRUIT_NAME"]: row["SEARCH_ON"]
-    for row in fruit_rows
-}
+#fruit_rows = my_dataframe.collect()
+#fruit_mapping = {    row["FRUIT_NAME"]: row["SEARCH_ON"]    for row in fruit_rows}
+#ingredients_list = st.multiselect(    "Choose up to 5 ingredients:",    list(fruit_mapping.keys()),    max_selections=5)
 
-ingredients_list = st.multiselect(
-    "Choose up to 5 ingredients:",
-    list(fruit_mapping.keys()),
-    max_selections=5
-)
-'''
 ingredients_list=st.multiselect('Choose upto 5 ingredients :',my_dataframe,max_selections=5)
 if ingredients_list:
     ingredient_string=''
