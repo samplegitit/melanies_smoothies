@@ -32,4 +32,4 @@ if ingredients_list:
 #New section to display smoothiefruit nutrition information
 smoothiefroot_response = requests.get("https://my.smoothiefroot.com/api/fruit/watermelon")  
 #st.text(smoothiefroot_response.json())
-sf_df=st.dataframe(smoothiefroot_reponse.json(), use_container_width=True)
+sf_df=st.dataframe(smoothiefroot_response.json(), use_container_width=True)
