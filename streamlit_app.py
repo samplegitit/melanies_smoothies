@@ -35,7 +35,7 @@ ingredients_list = st.multiselect(
     max_selections=5
 )
 '''
-#ingredients_list=st.multiselect('Choose upto 5 ingredients :',my_dataframe,max_selections=5)
+ingredients_list=st.multiselect('Choose upto 5 ingredients :',my_dataframe,max_selections=5)
 if ingredients_list:
     ingredient_string=''
     for fruit_chosen in ingredients_list:
