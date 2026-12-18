@@ -18,9 +18,10 @@ session = cnx.session()
 my_dataframe=session.table("smoothies.public.fruit_options").select(col('fruit_name'),col('search_on'))
 #Convert the snowpark dataframe to pandas dataframe so we can use the LOC function
 pd_df = my_dataframe.to_pandas()
-st.dataframe(pd_df)
-st.stop()
+#st.dataframe(pd_df)
+#st.stop()
 #st.dataframe(data=my_dataframe, use_container_width=True)
+'''
 fruit_rows = my_dataframe.collect()
 
 fruit_mapping = {
@@ -33,14 +34,19 @@ ingredients_list = st.multiselect(
     list(fruit_mapping.keys()),
     max_selections=5
 )
+'''
 #ingredients_list=st.multiselect('Choose upto 5 ingredients :',my_dataframe,max_selections=5)
 if ingredients_list:
     ingredient_string=''
     for fruit_chosen in ingredients_list:
         ingredient_string+=fruit_chosen+' '
-        search_value = fruit_mapping[fruit_chosen]
+        #search_value = fruit_mapping[fruit_chosen]
+      
+        search_on=pd_df.loc[pd_df['FRUIT_NAME'] == fruit_chosen, 'SEARCH_ON'].iloc[0]
+        st.write('The search value for ', fruit_chosen,' is ', search_on, '.')
+      
         st.subheader(fruit_chosen+' Nutrition Information')
-        smoothiefroot_response = requests.get("https://my.smoothiefroot.com/api/fruit/"+search_value)  
+        smoothiefroot_response = requests.get("https://my.smoothiefroot.com/api/fruit/"+search_on)  
         sf_df=st.dataframe(smoothiefroot_response.json(), use_container_width=True)
     #st.write(ingredient_string)
     my_insert_stmt="""insert into smoothies.public.orders(ingredients,name_on_order)
